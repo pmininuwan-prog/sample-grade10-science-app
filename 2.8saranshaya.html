@@ -1,0 +1,773 @@
+﻿<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2.7 ගුරුත්වජ ත්වරණය: සාරාංශය - study.lk</title>
+  <style>
+    :root {
+      --bg-main: #0b0f19;
+      --bg-grad: radial-gradient(circle at 10% 20%, #1e1b4b 0%, #0b0f19 90%);
+      --panel-bg: rgba(23, 32, 54, 0.85);
+      --card-bg: rgba(30, 41, 69, 0.7);
+      --primary: #6366f1;
+      --cyan: #06b6d4;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --text-main: #f8fafc;
+      --text-dim: #94a3b8;
+      --border-color: rgba(255, 255, 255, 0.1);
+      --canvas-bg: #030712;
+      --sidebar-hover: rgba(99, 102, 241, 0.15);
+    }
+
+    body.light-theme {
+      --bg-main: #f1f5f9;
+      --bg-grad: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+      --panel-bg: #ffffff;
+      --card-bg: #f8fafc;
+      --primary: #4f46e5;
+      --cyan: #0284c7;
+      --emerald: #059669;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --text-main: #0f172a;
+      --text-dim: #475569;
+      --border-color: #cbd5e1;
+      --canvas-bg: #ffffff;
+      --sidebar-hover: rgba(79, 70, 229, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; user-select: none; }
+    body { background: var(--bg-grad); color: var(--text-main); height: 100vh; width: 100vw; overflow: hidden; display: flex; flex-direction: column; transition: background 0.3s, color 0.3s; }
+    
+    header { height: 52px; background: var(--panel-bg); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; padding: 0 16px; flex-shrink: 0; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+    .brand-left { width: 110px; font-size: 1.3rem; font-weight: 900; color: var(--primary); text-transform: lowercase; letter-spacing: -1px; }
+    .title-center { flex: 1; text-align: center; }
+    .title-center h1 { font-size: 1.35rem; font-weight: 800; background: linear-gradient(135deg, var(--primary), var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0; }
+    .actions-right { width: 110px; display: flex; justify-content: flex-end; }
+    .theme-toggle { background: var(--card-bg); border: 1px solid var(--border-color); color: var(--text-main); padding: 5px 10px; border-radius: 20px; cursor: pointer; font-size: 0.85rem; display: flex; align-items: center; gap: 5px; transition: all 0.2s; }
+    .theme-toggle:hover { background: var(--sidebar-hover); }
+    
+    .modules-bar { height: 44px; background: rgba(15, 23, 42, 0.95); border-bottom: 1px solid var(--border-color); display: flex; align-items: center; gap: 6px; padding: 0 14px; overflow-x: auto; flex-shrink: 0; }
+    body.light-theme .modules-bar { background: #e2e8f0; }
+    .modules-bar::-webkit-scrollbar { height: 3px; }
+    .modules-bar::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+    .mod-btn { background: var(--card-bg); color: var(--text-dim); border: 1px solid var(--border-color); padding: 5px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; white-space: nowrap; transition: all 0.2s ease; display: flex; align-items: center; gap: 5px; }
+    .mod-btn:hover { background: var(--sidebar-hover); color: var(--text-main); border-color: var(--cyan); }
+    .mod-btn.active { background: linear-gradient(135deg, var(--primary), var(--cyan)); color: #ffffff; border-color: transparent; box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4); }
+    
+    .app-body { display: flex; flex: 1; height: calc(100vh - 96px); overflow: hidden; }
+    
+    .sidebar { width: 240px; background: var(--panel-bg); backdrop-filter: blur(10px); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; padding: 10px 8px; gap: 6px; flex-shrink: 0; overflow-y: auto; }
+    .sidebar::-webkit-scrollbar { width: 4px; }
+    .sidebar::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 10px; }
+    .sidebar-title { font-size: 0.72rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; padding: 4px 10px; margin-top: 5px; }
+    .nav-btn { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 10px; background: transparent; border: 1px solid transparent; color: var(--text-dim); font-size: 0.84rem; font-weight: 600; cursor: pointer; text-align: left; transition: all 0.2s ease; }
+    .nav-btn:hover { background: var(--sidebar-hover); color: var(--text-main); transform: translateX(3px); }
+    .nav-btn.active { background: var(--sidebar-hover); border-color: var(--cyan); color: var(--primary); }
+    
+    .content-area { flex: 1; padding: 12px; display: flex; gap: 12px; height: 100%; overflow: hidden; }
+    
+    .visual-panel { flex: 1.25; background: var(--panel-bg); border-radius: 14px; border: 1px solid var(--border-color); display: flex; flex-direction: column; padding: 12px; position: relative; overflow: hidden; transition: flex 0.3s; }
+    
+    .scenario-selector { display: flex; flex-wrap: wrap; gap: 8px; background: var(--card-bg); padding: 10px; border-radius: 10px; border: 1px solid var(--border-color); margin-bottom: 10px; justify-content: center; }
+    .scen-label { display: flex; align-items: center; gap: 4px; font-size: 0.8rem; font-weight: 600; color: var(--text-main); cursor: pointer; background: var(--canvas-bg); padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border-color); transition: all 0.2s; }
+    .scen-label:hover { border-color: var(--cyan); }
+    .scen-label input { accent-color: var(--cyan); cursor: pointer; }
+    .scen-label.active-scen { background: var(--sidebar-hover); border-color: var(--cyan); color: var(--cyan); }
+
+    .visual-inner { display: flex; flex: 1; gap: 10px; margin-bottom: 8px; }
+    .canvas-wrap-vertical { flex: 0.35; background: var(--canvas-bg); border-radius: 10px; position: relative; overflow: hidden; border: 1px solid var(--border-color); box-shadow: inset 0 2px 10px rgba(0,0,0,0.05); transition: flex 0.3s; }
+    .canvas-wrap-graphs { flex: 0.65; display: flex; flex-direction: column; gap: 8px; transition: flex 0.3s; }
+    .canvas-wrap-st { flex: 0.5; background: var(--canvas-bg); border-radius: 10px; position: relative; overflow: hidden; border: 1px solid var(--border-color); box-shadow: inset 0 2px 10px rgba(0,0,0,0.05); }
+    .canvas-wrap-vt { flex: 0.5; background: var(--canvas-bg); border-radius: 10px; position: relative; overflow: hidden; border: 1px solid var(--border-color); box-shadow: inset 0 2px 10px rgba(0,0,0,0.05); }
+    
+    canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+    
+    .controls-strip { display: flex; align-items: center; justify-content: center; gap: 15px; background: var(--card-bg); padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-color); margin-bottom: 8px; }
+    .action-btn { color: white; border: none; padding: 8px 20px; border-radius: 6px; font-weight: 700; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: transform 0.2s; }
+    .action-btn:hover { transform: scale(1.04); }
+    .btn-play { background: linear-gradient(135deg, var(--primary), #8b5cf6); }
+    .btn-pause { background: linear-gradient(135deg, var(--amber), #b45309); }
+    .btn-reset { background: linear-gradient(135deg, var(--rose), #be123c); }
+    
+    .telemetry { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .stat-pill { background: var(--card-bg); padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-color); border-bottom: 3px solid var(--cyan); text-align: center; }
+    .stat-pill .val { font-size: 1.1rem; font-weight: 800; color: var(--primary); font-family: monospace; }
+    .stat-pill .lbl { font-size: 0.7rem; color: var(--text-dim); font-weight: 600; margin-top: 2px; }
+
+    .theory-panel { flex: 0.95; background: var(--panel-bg); border-radius: 14px; border: 1px solid var(--border-color); display: flex; flex-direction: column; padding: 14px; overflow-y: auto; transition: flex 0.3s; }
+    .theory-panel::-webkit-scrollbar { width: 5px; }
+    .theory-panel::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 10px; }
+    .panel-header { font-size: 1.1rem; font-weight: 800; color: var(--cyan); display: flex; align-items: center; gap: 6px; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border-color); }
+    .info-card { background: var(--card-bg); border-radius: 10px; padding: 12px; margin-bottom: 10px; border: 1px solid var(--border-color); font-size: 0.88rem; line-height: 1.6; }
+    .info-card h4 { color: var(--amber); font-size: 0.95rem; margin-bottom: 6px; }
+    .highlight-pill { background: var(--sidebar-hover); border: 1px solid var(--border-color); color: var(--primary); padding: 6px 8px; border-radius: 6px; font-weight: 600; margin: 6px 0; display: block; text-align: center; font-size: 0.85rem; }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-left">study.lk</div>
+    <div class="title-center"><h1>සරල රේඛීය චලිතය</h1></div>
+    <div class="actions-right">
+      <button class="theme-toggle" onclick="toggleTheme()"><span id="themeIcon">☀️</span> Light</button>
+    </div>
+  </header>
+
+  <div class="modules-bar">
+    <button class="mod-btn" onclick="window.location.href='2.1.html'">2.1 දුර හා විස්ථාපනය</button>
+    <button class="mod-btn" onclick="window.location.href='2.2.html'">2.2 වේගය</button>
+    <button class="mod-btn" onclick="window.location.href='2.3.html'">2.3 ප්‍රවේගය</button>
+    <button class="mod-btn" onclick="window.location.href='2.4.html'">2.4 ත්වරණය</button>
+    <button class="mod-btn" onclick="window.location.href='2.5.html'">2.5 විස්ථාපන ප්‍රස්තාර</button>
+    <button class="mod-btn" onclick="window.location.href='2.6.html'">2.6 ප්‍රවේග ප්‍රස්තාර</button>
+    <button class="mod-btn" onclick="window.location.href='2.7.html'">2.7 ගුරුත්වජ ත්වරණය</button>
+    <button class="mod-btn active" style="border-left: 2px solid var(--cyan); margin-left:5px;" onclick="window.location.href='saranshaya.html'">සාරාංශය</button>
+    <button class="mod-btn" onclick="window.location.href='mishra abyasaya.html'">මිශ්‍ර අභ්‍යාසය</button>
+  </div>
+
+  <div class="app-body">
+    <div class="sidebar" id="sidebarContainer">
+      <div class="sidebar-title">සාරාංශය</div>
+      <button class="nav-btn active" onclick="switchTopic('summary_intro')"><span>📝</span> පාඩමේ සාරාංශය</button>
+      <button class="nav-btn" onclick="switchTopic('equations')"><span>🧮</span> ප්‍රධාන සමීකරණ</button>
+      <button class="nav-btn" onclick="switchTopic('graph_summary')"><span>📊</span> ප්‍රස්තාර සාරාංශය</button>
+    </div>
+
+    <div class="content-area">
+      <div class="visual-panel" id="visualPanel">
+        <!-- Scenario Selector -->
+        <div class="scenario-selector" id="scenarioSelector">
+          <label class="scen-label" id="lbl-braking"><input type="radio" name="scen" value="braking" onchange="changeScenario(this.value)"> බ්‍රේක් කිරීම</label>
+          <label class="scen-label active-scen" id="lbl-freefall"><input type="radio" name="scen" value="freefall" onchange="changeScenario(this.value)" checked> වැටීම (Free Fall)</label>
+          <label class="scen-label" id="lbl-runner"><input type="radio" name="scen" value="runner" onchange="changeScenario(this.value)"> නිශ්චලතාවයේ සිට වේගය වැඩිකිරීම</label>
+          <label class="scen-label" id="lbl-bouncing"><input type="radio" name="scen" value="bouncing" onchange="changeScenario(this.value)"> පොළොවේ වැදී ඉහළ යාම</label>
+          <label class="scen-label" id="lbl-speedup"><input type="radio" name="scen" value="speedup" onchange="changeScenario(this.value)"> වේගය වැඩි කිරීම</label>
+        </div>
+
+        <div class="visual-inner">
+          <div class="canvas-wrap-vertical" id="animWrap">
+            <canvas id="animCanvas"></canvas>
+          </div>
+          <div class="canvas-wrap-graphs">
+            <div class="canvas-wrap-st">
+              <canvas id="stCanvas"></canvas>
+            </div>
+            <div class="canvas-wrap-vt">
+              <canvas id="vtCanvas"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-strip">
+          <button class="action-btn btn-play" onclick="startMotion()">▶ ධාවනය</button>
+          <button class="action-btn btn-pause" onclick="pauseMotion()">⏸ නතර</button>
+          <button class="action-btn btn-reset" onclick="resetMotion()">↺ නැවත සකසන්න</button>
+        </div>
+
+        <div class="telemetry">
+          <div class="stat-pill" style="border-bottom-color: var(--amber);">
+            <div class="val" id="teleTime">0.0</div><div class="lbl">කාලය t (s)</div>
+          </div>
+          <div class="stat-pill" style="border-bottom-color: var(--cyan);">
+            <div class="val" id="teleDisp">0.0</div><div class="lbl">විස්ථාපනය s (m)</div>
+          </div>
+          <div class="stat-pill" style="border-bottom-color: var(--emerald);">
+            <div class="val" id="teleVel">0.0</div><div class="lbl">ප්‍රවේගය v (m/s)</div>
+          </div>
+          <div class="stat-pill" style="border-bottom-color: var(--rose);">
+            <div class="val" id="teleAcc">0.0</div><div class="lbl">ත්වරණය a (m/s²)</div>
+          </div>
+        </div>
+      </div>
+      <div class="theory-panel" id="theoryContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const aCanvas = document.getElementById('animCanvas');
+    const aCtx = aCanvas.getContext('2d');
+    const stCanvas = document.getElementById('stCanvas');
+    const stCtx = stCanvas.getContext('2d');
+    const vtCanvas = document.getElementById('vtCanvas');
+    const vtCtx = vtCanvas.getContext('2d');
+    
+    let isDarkTheme = true;
+    let activeModule = 'summary';
+    let currentTopic = 'summary_intro';
+    let currentScenario = 'freefall';
+    
+    let animProgress = 0;
+    let isRunning = false;
+    let animId = null;
+
+    let simData = []; 
+    let bounceSegments = [];
+    let u = 0, a = -10, startY = 20, maxT = 2, maxS = 25;
+
+    function toggleTheme() {
+      isDarkTheme = !isDarkTheme;
+      document.body.classList.toggle('light-theme');
+      const icon = document.getElementById('themeIcon');
+      icon.innerHTML = isDarkTheme ? '☀️' : '🌙';
+      icon.nextSibling.textContent = isDarkTheme ? ' Light' : ' Dark';
+      if(document.getElementById('visualPanel').style.display !== 'none') draw();
+    }
+    function getThemeColor(darkColor, lightColor) { return isDarkTheme ? darkColor : lightColor; }
+
+    function resizeCanvas() {
+      if(document.getElementById('visualPanel').style.display !== 'none'){
+         aCanvas.width = aCanvas.parentElement.clientWidth;
+         aCanvas.height = aCanvas.parentElement.clientHeight;
+         stCanvas.width = stCanvas.parentElement.clientWidth;
+         stCanvas.height = stCanvas.parentElement.clientHeight;
+         vtCanvas.width = vtCanvas.parentElement.clientWidth;
+         vtCanvas.height = vtCanvas.parentElement.clientHeight;
+         draw();
+      }
+    }
+    window.addEventListener('resize', resizeCanvas);
+
+    function switchModule(modId) {
+      activeModule = modId;
+      document.querySelectorAll('.mod-btn').forEach(btn => btn.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+      if (modId === 'summary') {
+        document.getElementById('visualPanel').style.display = 'flex';
+        switchTopic('summary_intro');
+      } else {
+        document.getElementById('visualPanel').style.display = 'none';
+        showUpcomingModuleInfo(modId);
+      }
+    }
+
+    const simTopics = ['summary_intro', 'equations', 'graph_summary'];
+
+    function switchTopic(topicKey) {
+      currentTopic = topicKey;
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+      if (event && event.currentTarget && event.currentTarget.classList) {
+        event.currentTarget.classList.add('active');
+      }
+
+      if (simTopics.includes(topicKey)) {
+        document.getElementById('visualPanel').style.display = 'flex';
+        document.getElementById('scenarioSelector').style.display = (topicKey === 'summary_intro') ? 'flex' : 'none';
+        setupScenario();
+        loadContent();
+        setTimeout(() => { resizeCanvas(); resetMotion(); }, 100);
+      } else {
+        document.getElementById('visualPanel').style.display = 'none';
+        pauseMotion();
+        loadContent();
+      }
+    }
+
+    function changeScenario(scen) {
+      currentScenario = scen;
+      document.querySelectorAll('.scen-label').forEach(lbl => lbl.classList.remove('active-scen'));
+      document.getElementById('lbl-' + scen).classList.add('active-scen');
+      
+      let wrap = document.getElementById('animWrap');
+      if (['braking', 'runner', 'speedup'].includes(scen)) {
+         wrap.style.flex = "1"; 
+      } else {
+         wrap.style.flex = "0.35"; 
+      }
+
+      setupScenario();
+      setTimeout(() => { resizeCanvas(); resetMotion(); }, 50);
+    }
+
+    function setupScenario() {
+      simData = [];
+      bounceSegments = [];
+      
+      if(currentScenario === 'braking') {
+          u = 20; a = -5; startY = 0; maxT = 4; maxS = 40;
+      } else if(currentScenario === 'freefall') {
+          u = 0; a = -10; startY = 20; maxT = 2; maxS = 25;
+      } else if(currentScenario === 'runner') {
+          u = 0; a = 5; startY = 0; maxT = 4; maxS = 40;
+      } else if(currentScenario === 'bouncing') {
+          u = 0; a = -10; startY = 20; maxT = 5; maxS = 25; // 5 seconds for multiple bounces
+      } else if(currentScenario === 'speedup') {
+          u = 5; a = 5; startY = 0; maxT = 4; maxS = 60;
+      }
+
+      if (currentScenario === 'bouncing') {
+         let cur_t = 0;
+         let cur_u = u;
+         let cur_s = startY;
+         
+         while (cur_t <= maxT) {
+            let A = 0.5 * a;
+            let B = cur_u;
+            let C = cur_s;
+            
+            // Quadratic equation to find time until hitting the ground (s = 0)
+            let dt = (-B - Math.sqrt(B*B - 4*A*C)) / (2*A);
+            
+            bounceSegments.push({
+                tStart: cur_t,
+                tEnd: cur_t + dt,
+                u: cur_u,
+                sStart: cur_s
+            });
+            
+            // Generate exact physics points for the segment
+            for (let t = cur_t; t <= cur_t + dt; t += 0.05) {
+                if (t > maxT) break;
+                let tl = t - cur_t;
+                let s = cur_s + cur_u * tl + 0.5 * a * tl * tl;
+                let v = cur_u + a * tl;
+                simData.push({t: t, s: s, v: v, isJump: false});
+            }
+            
+            cur_t += dt;
+            if (cur_t > maxT) break;
+            
+            // Calculate velocity exactly before impact
+            let v_impact = cur_u + a * dt;
+            
+            // Reverse velocity with 75% energy retention (coefficient of restitution)
+            cur_u = -v_impact * 0.75; 
+            cur_s = 0;
+            
+            // Push instantaneous jump point for accurate v-t graph jump
+            simData.push({t: cur_t, s: 0, v: cur_u, isJump: true});
+            
+            // Stop generating if the bounce velocity is too low
+            if (Math.abs(cur_u) < 0.5) {
+                simData.push({t: maxT, s: 0, v: 0, isJump: false});
+                break;
+            }
+         }
+      } else {
+        for(let t = 0; t <= maxT; t += 0.1) {
+            let s = startY + u * t + 0.5 * a * t * t;
+            let v = u + a * t;
+            simData.push({t: t, s: s, v: v, isJump: false});
+        }
+      }
+    }
+
+    // Mathematically calculates exact position/velocity avoiding array interpolation errors
+    function getInterpolatedData(t) {
+        if (currentScenario === 'bouncing') {
+            let seg = bounceSegments.find(s => t >= s.tStart && t <= s.tEnd);
+            if (seg) {
+                let tl = t - seg.tStart;
+                let s = seg.sStart + seg.u * tl + 0.5 * a * tl * tl;
+                let v = seg.u + a * tl;
+                return {s: s, v: v, a: a};
+            }
+            return {s: 0, v: 0, a: 0}; // Rest state after bounces finish
+        } else {
+            let s = startY + u * t + 0.5 * a * t * t;
+            let v = u + a * t;
+            return {s: s, v: v, a: a};
+        }
+    }
+
+    function resetMotion() {
+      isRunning = false;
+      if (animId) cancelAnimationFrame(animId);
+      animProgress = 0;
+      updateTelemetry(0);
+      draw();
+    }
+
+    function startMotion() {
+      if (!isRunning) {
+        if (animProgress >= 1) animProgress = 0;
+        isRunning = true;
+        lastTime = performance.now();
+        animId = requestAnimationFrame(animationLoop);
+      }
+    }
+
+    function pauseMotion() {
+      isRunning = false;
+      if (animId) cancelAnimationFrame(animId);
+    }
+
+    let lastTime = 0;
+    function animationLoop(now) {
+      if (!isRunning) return;
+      let dt = (now - lastTime) / 1000;
+      lastTime = now;
+      
+      let dur = maxT;
+      animProgress += dt / dur; 
+      if (animProgress >= 1) { animProgress = 1; isRunning = false; }
+      
+      updateTelemetry(animProgress);
+      draw();
+      if (isRunning) animId = requestAnimationFrame(animationLoop);
+    }
+
+    function updateTelemetry(p) {
+      let t = p * maxT;
+      let data = getInterpolatedData(t);
+
+      document.getElementById('teleTime').innerText = t.toFixed(1);
+      document.getElementById('teleDisp').innerText = data.s.toFixed(1);
+      document.getElementById('teleVel').innerText = data.v.toFixed(1);
+      document.getElementById('teleAcc').innerText = data.a.toFixed(1);
+    }
+
+    function draw() {
+      drawAnimation();
+      drawSTGraph();
+      drawVTGraph();
+    }
+
+    function drawAnimation() {
+      const w = aCanvas.width, h = aCanvas.height;
+      if(w === 0 || h === 0) return;
+      aCtx.clearRect(0, 0, w, h);
+
+      let isVert = ['freefall', 'bouncing'].includes(currentScenario);
+      let t = animProgress * maxT;
+      let data = getInterpolatedData(t);
+
+      if (isVert) {
+          let groundY = h - 25;
+          aCtx.fillStyle = getThemeColor('#1e293b', '#e2e8f0');
+          aCtx.fillRect(0, groundY, w, 25);
+          aCtx.strokeStyle = getThemeColor('#10b981', '#059669');
+          aCtx.lineWidth = 4;
+          aCtx.beginPath(); aCtx.moveTo(0, groundY); aCtx.lineTo(w, groundY); aCtx.stroke();
+
+          let scale = (h - 50) / maxS;
+          aCtx.strokeStyle = getThemeColor('#475569', '#cbd5e1');
+          aCtx.lineWidth = 2;
+          aCtx.beginPath(); aCtx.moveTo(30, groundY); aCtx.lineTo(30, groundY - maxS*scale); aCtx.stroke();
+          
+          aCtx.fillStyle = getThemeColor('#94a3b8', '#475569');
+          aCtx.font = '11px Arial'; aCtx.textAlign = 'right';
+          for(let s_val = 0; s_val <= maxS; s_val += 10) {
+              let sy = groundY - s_val*scale;
+              aCtx.beginPath(); aCtx.moveTo(25, sy); aCtx.lineTo(35, sy); aCtx.stroke();
+              aCtx.fillText(s_val + 'm', 22, sy + 4);
+          }
+
+          let ballY = groundY - Math.max(0, data.s) * scale;
+          let ballX = w/2; 
+
+          aCtx.fillStyle = getThemeColor('#f59e0b', '#d97706');
+          aCtx.beginPath(); aCtx.arc(ballX, ballY, 8, 0, Math.PI*2); aCtx.fill();
+          aCtx.strokeStyle = '#fff'; aCtx.lineWidth = 2; aCtx.stroke();
+
+          // Acceleration Arrow (only shown if object is moving/in air)
+          if(data.s > 0.1 || Math.abs(data.v) > 0.5) { 
+             aCtx.strokeStyle = getThemeColor('#ef4444', '#dc2626');
+             aCtx.beginPath(); aCtx.moveTo(ballX + 15, ballY); aCtx.lineTo(ballX + 15, ballY + 20); aCtx.stroke();
+             aCtx.fillStyle = aCtx.strokeStyle;
+             aCtx.beginPath(); aCtx.moveTo(ballX+15, ballY+20); aCtx.lineTo(ballX+11, ballY+14); aCtx.lineTo(ballX+19, ballY+14); aCtx.fill();
+             aCtx.fillText('a', ballX + 30, ballY + 10);
+          }
+
+      } else {
+          let roadY = h - 40;
+          aCtx.fillStyle = getThemeColor('#1e293b', '#e2e8f0');
+          aCtx.fillRect(0, roadY, w, 40);
+          aCtx.strokeStyle = getThemeColor('#94a3b8', '#64748b');
+          aCtx.setLineDash([10, 10]);
+          aCtx.beginPath(); aCtx.moveTo(0, roadY + 20); aCtx.lineTo(w, roadY + 20); aCtx.stroke();
+          aCtx.setLineDash([]);
+
+          let scale = (w - 60) / maxS;
+          let objX = 30 + data.s * scale;
+          let objY = roadY - 15;
+
+          aCtx.fillStyle = getThemeColor('#f43f5e', '#e11d48');
+          if(currentScenario === 'runner') aCtx.fillStyle = getThemeColor('#10b981', '#059669');
+          if(currentScenario === 'speedup') aCtx.fillStyle = getThemeColor('#3b82f6', '#2563eb');
+
+          aCtx.fillRect(objX - 20, objY - 10, 40, 20);
+          aCtx.fillStyle = '#111'; // wheels
+          aCtx.beginPath(); aCtx.arc(objX - 10, objY + 10, 5, 0, Math.PI*2); aCtx.fill();
+          aCtx.beginPath(); aCtx.arc(objX + 10, objY + 10, 5, 0, Math.PI*2); aCtx.fill();
+
+          aCtx.lineWidth = 2;
+          aCtx.font = '12px Arial';
+          if(a < 0) { 
+              aCtx.strokeStyle = getThemeColor('#ef4444', '#dc2626');
+              aCtx.beginPath(); aCtx.moveTo(objX, objY - 25); aCtx.lineTo(objX - 30, objY - 25); aCtx.stroke();
+              aCtx.fillStyle = aCtx.strokeStyle;
+              aCtx.beginPath(); aCtx.moveTo(objX - 30, objY - 25); aCtx.lineTo(objX - 24, objY - 29); aCtx.lineTo(objX - 24, objY - 21); aCtx.fill();
+              aCtx.fillText('a', objX - 15, objY - 35);
+          } else if(a > 0) {
+              aCtx.strokeStyle = getThemeColor('#10b981', '#059669');
+              aCtx.beginPath(); aCtx.moveTo(objX, objY - 25); aCtx.lineTo(objX + 30, objY - 25); aCtx.stroke();
+              aCtx.fillStyle = aCtx.strokeStyle;
+              aCtx.beginPath(); aCtx.moveTo(objX + 30, objY - 25); aCtx.lineTo(objX + 24, objY - 29); aCtx.lineTo(objX + 24, objY - 21); aCtx.fill();
+              aCtx.fillText('a', objX + 10, objY - 35);
+          }
+      }
+    }
+
+    function drawSTGraph() {
+      const w = stCanvas.width, h = stCanvas.height;
+      if(w === 0 || h === 0) return;
+      stCtx.clearRect(0, 0, w, h);
+
+      const padL = 40, padR = 20, padT = 20, padB = 25;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      
+      let curMaxS = Math.max(...simData.map(d=>d.s), 20);
+      curMaxS = Math.ceil(curMaxS / 10) * 10;
+      
+      const getX = (val) => padL + (val / maxT) * plotW;
+      const getY = (val) => padT + plotH - (val / curMaxS) * plotH;
+
+      stCtx.lineWidth = 1;
+      for(let t=0; t<=maxT; t+=1) {
+        let px = getX(t);
+        stCtx.strokeStyle = getThemeColor('#1f2937', '#e2e8f0');
+        stCtx.beginPath(); stCtx.moveTo(px, padT); stCtx.lineTo(px, padT + plotH); stCtx.stroke();
+        stCtx.fillStyle = getThemeColor('#94a3b8', '#475569');
+        stCtx.font = '10px Arial'; stCtx.textAlign = 'center';
+        stCtx.fillText(t, px, padT + plotH + 12);
+      }
+
+      let step = (curMaxS > 30) ? 10 : 5;
+      for(let s=0; s<=curMaxS; s+=step) {
+        let py = getY(s);
+        stCtx.strokeStyle = getThemeColor('#1f2937', '#e2e8f0');
+        stCtx.beginPath(); stCtx.moveTo(padL, py); stCtx.lineTo(padL + plotW, py); stCtx.stroke();
+        stCtx.fillStyle = getThemeColor('#94a3b8', '#475569');
+        stCtx.textAlign = 'right';
+        stCtx.fillText(Math.round(s), padL - 8, py + 4);
+      }
+
+      stCtx.strokeStyle = getThemeColor('#64748b', '#94a3b8');
+      stCtx.lineWidth = 2;
+      stCtx.beginPath(); stCtx.moveTo(padL, padT); stCtx.lineTo(padL, padT + plotH); stCtx.stroke(); 
+      stCtx.beginPath(); stCtx.moveTo(padL, padT + plotH); stCtx.lineTo(padL + plotW, padT + plotH); stCtx.stroke(); 
+
+      stCtx.fillStyle = getThemeColor('#38bdf8', '#0284c7');
+      stCtx.font = 'bold 11px Arial'; stCtx.textAlign = 'left';
+      stCtx.fillText('s (m)', padL - 10, padT - 8);
+      stCtx.textAlign = 'right';
+      stCtx.fillText('t (s)', w - 10, padT + plotH + 20);
+
+      // Draw faint full path
+      stCtx.strokeStyle = getThemeColor('rgba(255,255,255,0.2)', 'rgba(0,0,0,0.15)');
+      stCtx.lineWidth = 2;
+      stCtx.beginPath();
+      simData.forEach((pt, i) => {
+        let px = getX(pt.t), py = getY(pt.s);
+        if(i===0) stCtx.moveTo(px, py); else stCtx.lineTo(px, py);
+      });
+      stCtx.stroke();
+
+      let curT = animProgress * maxT;
+      stCtx.strokeStyle = getThemeColor('#f59e0b', '#d97706');
+      stCtx.lineWidth = 2.5;
+      stCtx.beginPath();
+      
+      let plottedPts = [];
+      for(let i=0; i<simData.length; i++) {
+        if(simData[i].t <= curT) {
+          let px = getX(simData[i].t), py = getY(simData[i].s);
+          if(i===0) stCtx.moveTo(px, py); else stCtx.lineTo(px, py);
+          plottedPts.push({x: px, y: py});
+        }
+      }
+      
+      let data = getInterpolatedData(curT);
+      let headX = getX(curT);
+      let headY = getY(data.s);
+      
+      if(plottedPts.length > 0) stCtx.lineTo(headX, headY);
+      stCtx.stroke();
+
+      stCtx.fillStyle = '#ffffff';
+      stCtx.beginPath(); stCtx.arc(headX, headY, 4, 0, Math.PI*2); stCtx.fill();
+    }
+
+    function drawVTGraph() {
+      const w = vtCanvas.width, h = vtCanvas.height;
+      if(w === 0 || h === 0) return;
+      vtCtx.clearRect(0, 0, w, h);
+
+      const padL = 40, padR = 20, padT = 20, padB = 25;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      // Dynamic symmetric bounds computation
+      let max_V = Math.ceil(Math.max(...simData.map(d=>d.v), 10) / 10) * 10;
+      let min_V = Math.floor(Math.min(...simData.map(d=>d.v), -10) / 10) * 10;
+      let rangeV = max_V - min_V;
+      
+      const getX = (val) => padL + (val / maxT) * plotW;
+      const getY = (val) => padT + plotH - ((val - min_V) / rangeV) * plotH;
+
+      let zeroY = getY(0);
+
+      vtCtx.lineWidth = 1;
+
+      for(let t=0; t<=maxT; t+=1) {
+        let px = getX(t);
+        vtCtx.strokeStyle = getThemeColor('#1f2937', '#e2e8f0');
+        vtCtx.beginPath(); vtCtx.moveTo(px, padT); vtCtx.lineTo(px, padT + plotH); vtCtx.stroke();
+        vtCtx.fillStyle = getThemeColor('#94a3b8', '#475569');
+        vtCtx.font = '10px Arial'; vtCtx.textAlign = 'center';
+        vtCtx.fillText(t, px, padT + plotH + 12);
+      }
+
+      let step = (rangeV > 30) ? 10 : 5;
+      for(let v=min_V; v<=max_V; v+=step) {
+        let py = getY(v);
+        vtCtx.strokeStyle = getThemeColor('#1f2937', '#e2e8f0');
+        vtCtx.beginPath(); vtCtx.moveTo(padL, py); vtCtx.lineTo(padL + plotW, py); vtCtx.stroke();
+        vtCtx.fillStyle = getThemeColor('#94a3b8', '#475569');
+        vtCtx.textAlign = 'right';
+        vtCtx.fillText(v, padL - 8, py + 4);
+      }
+
+      vtCtx.strokeStyle = getThemeColor('#64748b', '#94a3b8');
+      vtCtx.lineWidth = 2;
+      vtCtx.beginPath(); vtCtx.moveTo(padL, padT); vtCtx.lineTo(padL, padT + plotH); vtCtx.stroke(); 
+      vtCtx.beginPath(); vtCtx.moveTo(padL, zeroY); vtCtx.lineTo(padL + plotW, zeroY); vtCtx.stroke(); 
+
+      vtCtx.fillStyle = getThemeColor('#38bdf8', '#0284c7');
+      vtCtx.font = 'bold 11px Arial'; vtCtx.textAlign = 'left';
+      vtCtx.fillText('v (m/s)', padL - 10, padT - 8);
+      vtCtx.textAlign = 'right';
+      vtCtx.fillText('t (s)', w - 10, zeroY + 15);
+
+      // Draw faint full path
+      vtCtx.strokeStyle = getThemeColor('rgba(255,255,255,0.2)', 'rgba(0,0,0,0.15)');
+      vtCtx.lineWidth = 2;
+      vtCtx.beginPath();
+      
+      for(let i=0; i<simData.length; i++) {
+        let px = getX(simData[i].t);
+        let py = getY(simData[i].v);
+        if (i===0) {
+            vtCtx.moveTo(px, py);
+        } else {
+            vtCtx.lineTo(px, py);
+        }
+      }
+      vtCtx.stroke();
+
+      let curT = animProgress * maxT;
+      
+      // Draw highlighted Area (Displacement fill)
+      vtCtx.fillStyle = getThemeColor('rgba(251, 191, 36, 0.25)', 'rgba(217, 119, 6, 0.25)'); 
+      vtCtx.beginPath();
+      vtCtx.moveTo(getX(0), zeroY);
+      
+      let plottedPts = [];
+      for(let i=0; i<simData.length; i++) {
+        if(simData[i].t <= curT) {
+          let px = getX(simData[i].t), py = getY(simData[i].v);
+          vtCtx.lineTo(px, py);
+          plottedPts.push({x: px, y: py, v: simData[i].v});
+        }
+      }
+      
+      let data = getInterpolatedData(curT);
+      let headX = getX(curT);
+      let headY = getY(data.v);
+      if(plottedPts.length > 0) vtCtx.lineTo(headX, headY);
+      vtCtx.lineTo(headX, zeroY);
+      vtCtx.closePath();
+      vtCtx.fill();
+
+      // Draw active bright curve
+      vtCtx.strokeStyle = getThemeColor('#f59e0b', '#d97706');
+      vtCtx.lineWidth = 2.5;
+      vtCtx.beginPath();
+      let jumpThreshold = Math.abs(a) * 0.2;
+      for(let i=0; i<plottedPts.length; i++) {
+        let pt = plottedPts[i];
+        if (i===0) {
+            vtCtx.moveTo(pt.x, pt.y);
+        } else {
+            vtCtx.lineTo(pt.x, pt.y);
+        }
+      }
+      if(plottedPts.length > 0) vtCtx.lineTo(headX, headY);
+      vtCtx.stroke();
+
+      vtCtx.fillStyle = '#ffffff';
+      vtCtx.beginPath(); vtCtx.arc(headX, headY, 4, 0, Math.PI*2); vtCtx.fill();
+    }
+
+    function loadContent() {
+      const panel = document.getElementById('theoryContent');
+      let html = "";
+
+      if (currentTopic === 'summary_intro') {
+        html = `
+          <div class="panel-header">📝 පාඩමේ සාරාංශය හා නිදර්ශන</div>
+          <div class="info-card">
+            <h4>අමතර නිදර්ශන (Illustration Gallery)</h4>
+            <p>• <b>බ්‍රේක් කිරීම:</b> කාරයක් ඍණ ත්වරණයකින් (මන්දනයකින්) වේගය අඩු කර නතර වන ආකාරය.</p>
+            <p>• <b>වැටීම (Free Fall):</b> නිදහසේ වැටෙන වස්තුවක සිරස් චලිතය (g = 10 m s⁻²).</p>
+            <p>• <b>නිශ්චලතාවයේ සිට වේගය වැඩිකිරීම:</b> ආරම්භක මොහොතේ නිශ්චලතාවයේ සිට ධනාත්මක ත්වරණයක් ලබා ගන්නා අවස්ථාව.</p>
+            <p>• <b>පොළොවේ වැදී ඉහළ යාම:</b> වස්තුවක් පහළට වැටී, පොළොවේ වැදී, යම් ප්‍රවේගයක් අහිමි වී නැවත ඉහළ යන ආකාරය.</p>
+            <p>• <b>වේගය වැඩි කිරීම:</b> කාරයක් තම ප්‍රවේගය ක්‍රමයෙන් වැඩි කරමින් ඉදිරියට ඇදෙන ආකාරය.</p>
+          </div>
+          <div class="info-card">
+            <h4>මූලික සංකල්ප</h4>
+            <p>• <b>දුර (Distance):</b> ගමන් කළ මාර්ගයේ සැබෑ දිගයි. මෙය අදිශ රාශියකි.</p>
+            <p>• <b>විස්ථාපනය (Displacement):</b> ආරම්භක හා අවසාන ලක්ෂ්‍ය අතර සරල රේඛීය දුර හා දිශාවයි.</p>
+            <p>• <b>වේගය (Speed):</b> දුර ගෙවා යාමේ ශීඝ්‍රතාවයි (අදිශ).</p>
+            <p>• <b>ප්‍රවේගය (Velocity):</b> විස්ථාපනය වෙනස් වීමේ ශීඝ්‍රතාවයි (දෛශික).</p>
+            <p>• <b>ත්වරණය (Acceleration):</b> ප්‍රවේගය වෙනස් වීමේ ශීඝ්‍රතාවයි (දෛශික).</p>
+          </div>
+        `;
+      } else if (currentTopic === 'equations') {
+        html = `
+          <div class="panel-header">🧮 ප්‍රධාන සමීකරණ</div>
+          <div class="info-card">
+            <h4>මූලික සම්බන්ධතා</h4>
+            <div class="highlight-pill">වේගය = දුර / කාලය</div>
+            <div class="highlight-pill">ප්‍රවේගය = විස්ථාපනය / කාලය</div>
+            <div class="highlight-pill">ත්වරණය = ප්‍රවේග වෙනස / කාලය</div>
+            <div class="highlight-pill">මධ්‍යක ප්‍රවේගය = (ආරම්භක ප්‍රවේගය + අවසන් ප්‍රවේගය) / 2</div>
+            <div class="highlight-pill">විස්ථාපනය = මධ්‍යක ප්‍රවේගය × කාලය</div>
+          </div>
+        `;
+      } else if (currentTopic === 'graph_summary') {
+        html = `
+          <div class="panel-header">📊 ප්‍රස්තාර සාරාංශය</div>
+          <div class="info-card">
+            <h4>විස්ථාපන - කාල (s-t) ප්‍රස්තාර</h4>
+            <p>• <b>අනුක්‍රමණය:</b> ප්‍රවේගය නිරූපණය කරයි.</p>
+            <p>• <b>තිරස් රේඛාව:</b> වස්තුව නිශ්චලව පවතී (v = 0).</p>
+            <p>• <b>ආනත සරල රේඛාව:</b> ඒකාකාර ප්‍රවේගයෙන් ගමන් කරයි.</p>
+          </div>
+          <div class="info-card">
+            <h4>ප්‍රවේග - කාල (v-t) ප්‍රස්තාර</h4>
+            <p>• <b>අනුක්‍රමණය:</b> ත්වරණය නිරූපණය කරයි.</p>
+            <p>• <b>වර්ගඵලය:</b> විස්ථාපනය නිරූපණය කරයි.</p>
+            <p>• <b>තිරස් රේඛාව:</b> ඒකාකාර ප්‍රවේගය (a = 0).</p>
+            <p>• <b>ආනත සරල රේඛාව:</b> ඒකාකාර ත්වරණය හෝ මන්දනය.</p>
+          </div>
+        `;
+      }
+      
+      panel.innerHTML = html;
+    }
+
+    window.onload = () => { 
+      currentTopic = 'summary_intro';
+      changeScenario('freefall');
+      loadContent();
+    };
+  </script>
+</body>
+</html>
